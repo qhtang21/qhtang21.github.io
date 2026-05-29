@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quanhui Tang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --serif:'Newsreader', Georgia, 'Times New Roman', serif;
+    --sans:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    --display-font:var(--serif);
+
+    --paper:#faf9f5;
+    --ink:#1c1b18;
+    --ink-2:#5d5a52;
+    --ink-3:#928e84;
+    --rule:#e7e3d9;
+    --accent:#6e3b3b;
+
+    --maxw:720px;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--serif);
+    font-size:19px;
+    line-height:1.62;
+    font-weight:400;
+  }
+  a{ color:inherit; text-decoration:none; }
+  ::selection{ background:color-mix(in oklab, var(--accent) 22%, transparent); }
+
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 28px; }
+
+  /* ---------- top bar ---------- */
+  header.nav{
+    position:sticky; top:0; z-index:20;
+    background:color-mix(in oklab, var(--paper) 88%, transparent);
+    backdrop-filter:saturate(1.1) blur(8px);
+    border-bottom:1px solid var(--rule);
+  }
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto; padding:16px 28px;
+    display:flex; align-items:baseline; justify-content:space-between; gap:20px;
+  }
+  .nav-name{ font-family:var(--display-font); font-size:18px; font-weight:600; letter-spacing:.01em; white-space:nowrap; flex-shrink:0; }
+  .nav-links{ display:flex; gap:22px; }
+  .nav-links a{
+    font-family:var(--sans); font-size:12.5px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--ink-2); transition:color .18s ease;
+  }
+  .nav-links a:hover{ color:var(--accent); }
+  @media (max-width:560px){ .nav-links{ display:none; } }
+
+  /* ---------- hero ---------- */
+  .hero{ padding:78px 0 8px; display:flex; gap:42px; align-items:flex-start; }
+  .hero-text{ flex:1; min-width:0; }
+  .hero h1{
+    font-family:var(--display-font);
+    font-size:46px; line-height:1.05; font-weight:500;
+    letter-spacing:-0.012em; margin:0 0 14px;
+  }
+  .role{ font-size:20px; color:var(--ink-2); margin:0 0 4px; }
+  .role .at{ color:var(--accent); }
+  .affil{ font-size:18px; color:var(--ink-3); margin:0 0 6px; }
+  .advisor{ font-size:17px; color:var(--ink-3); margin:0 0 26px; }
+  .advisor a{ color:var(--ink-2); border-bottom:1px solid var(--rule); }
+  .advisor a:hover{ color:var(--accent); border-bottom-color:var(--accent); }
+  .bio{ font-size:19px; color:var(--ink); margin:0; max-width:56ch; }
+  .bio p{ margin:0 0 14px; }
+  .bio p:last-child{ margin-bottom:0; }
+
+  .portrait{
+    flex:0 0 156px; width:156px; height:156px;
+    border-radius:50%; overflow:hidden;
+    border:1px solid var(--rule);
+    box-shadow:0 1px 0 rgba(0,0,0,.03);
+  }
+  .portrait img{ width:100%; height:100%; object-fit:cover; display:block; }
+  @media (max-width:560px){
+    .hero{ flex-direction:column-reverse; gap:26px; padding-top:52px; align-items:flex-start; }
+    .hero h1{ font-size:38px; }
+    .portrait{ width:120px; height:120px; flex-basis:auto; }
+  }
+
+  /* ---------- inline link row ---------- */
+  .links{ display:flex; flex-wrap:wrap; gap:8px 0; margin-top:30px; }
+  .links a{
+    font-family:var(--sans); font-size:13.5px; letter-spacing:.02em; color:var(--ink-2);
+    padding:4px 0; position:relative; transition:color .18s ease;
+  }
+  .links a:not(:last-child)::after{ content:"·"; color:var(--ink-3); margin:0 12px; }
+  .links a:hover{ color:var(--accent); }
+
+  /* ---------- sections ---------- */
+  section{ padding:46px 0; border-top:1px solid var(--rule); }
+  .sec-label{
+    font-family:var(--sans); font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-3); margin:0 0 22px;
+  }
+  .prose{ font-size:19px; max-width:58ch; }
+  .prose p{ margin:0 0 16px; }
+  .prose p:last-child{ margin-bottom:0; }
+
+  /* research themes */
+  .themes{ list-style:none; margin:18px 0 0; padding:0; display:flex; flex-direction:column; gap:2px; }
+  .themes li{
+    display:flex; gap:14px; align-items:baseline;
+    padding:11px 0; border-bottom:1px solid var(--rule); font-size:18px;
+  }
+  .themes li:last-child{ border-bottom:none; }
+  .themes .t-no{ font-family:var(--sans); font-size:12px; color:var(--accent); letter-spacing:.06em; flex:0 0 auto; width:26px; }
+  .themes .t-desc{ color:var(--ink-2); font-size:16px; }
+
+  /* publications */
+  .pubs{ display:flex; flex-direction:column; }
+  .pub{
+    display:grid; grid-template-columns:58px 1fr; gap:20px;
+    padding:20px 0; border-bottom:1px solid var(--rule);
+  }
+  .pub:last-child{ border-bottom:none; }
+  .pub .yr{ font-family:var(--sans); font-size:13px; color:var(--ink-3); letter-spacing:.04em; padding-top:3px; }
+  .pub .ptitle{ font-size:19px; font-weight:500; line-height:1.32; margin:0 0 5px; }
+  .pub .ptitle:hover{ color:var(--accent); }
+  .pub .pauth{ font-size:16px; color:var(--ink-2); margin:0 0 3px; }
+  .pub .pauth .me{ color:var(--ink); font-weight:600; }
+  .pub .pvenue{ font-size:16px; font-style:italic; color:var(--ink-2); margin:0 0 9px; }
+  .pub .pmeta{ display:flex; gap:16px; }
+  .pub .pmeta a{
+    font-family:var(--sans); font-size:12px; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--accent); border-bottom:1px solid color-mix(in oklab, var(--accent) 35%, transparent);
+    padding-bottom:1px;
+  }
+  .pub .pmeta a:hover{ border-bottom-color:var(--accent); }
+  @media (max-width:560px){ .pub{ grid-template-columns:1fr; gap:6px; } }
+
+  /* CV timeline (education / experience) */
+  .cv{ display:flex; flex-direction:column; }
+  .cv-row{
+    display:grid; grid-template-columns:128px 1fr; gap:22px;
+    padding:15px 0; border-bottom:1px solid var(--rule);
+  }
+  .cv-row:last-child{ border-bottom:none; }
+  .cv-when{ font-family:var(--sans); font-size:13px; color:var(--ink-3); letter-spacing:.03em; padding-top:4px; }
+  .cv-what{ font-size:18px; }
+  .cv-what .org{ font-weight:500; }
+  .cv-what .sub{ display:block; font-size:16px; color:var(--ink-2); margin-top:2px; }
+  @media (max-width:560px){ .cv-row{ grid-template-columns:1fr; gap:4px; } }
+
+  /* contact / footer */
+  footer{ padding:46px 0 70px; border-top:1px solid var(--rule); }
+  .contact{ font-size:18px; color:var(--ink-2); }
+  .contact a{ color:var(--accent); border-bottom:1px solid color-mix(in oklab, var(--accent) 30%, transparent); }
+  .colophon{ font-family:var(--sans); font-size:12px; color:var(--ink-3); letter-spacing:.03em; margin-top:30px; }
+
+  #tweaks-root:empty{ display:none; }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-name">Quanhui Tang</a>
+    <nav class="nav-links">
+      <a href="#publications">Publications</a>
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <!-- HERO -->
+  <div class="hero" data-screen-label="Hero">
+    <div class="hero-text">
+      <h1>Quanhui Tang</h1>
+      <p class="role">Ph.D. Student in <span class="at">CS</span></p>
+      <p class="affil">Fudan University</p>
+      <div class="bio">
+        <p id="bio-text">My research focuses on <strong>world models</strong> and <strong>controllable video generation</strong> &mdash; learning generative models that capture how visual scenes evolve and can be precisely steered.</p>
+      </div>
+      <div class="links">
+        <a href="mailto:qhuitang@163.com">Email</a>
+        <a href="#publications">Publications</a>
+      </div>
+    </div>
+    <div class="portrait"><img src="assets/portrait.jpg" alt="Portrait"></div>
+  </div>
+
+  <!-- PUBLICATIONS -->
+  <section id="publications">
+    <p class="sec-label">Publications</p>
+    <div class="pubs">
+      <article class="pub">
+        <div class="yr">2024</div>
+        <div>
+          <p class="ptitle"><a href="https://arxiv.org/abs/2409.13976" target="_blank" rel="noopener">Detecting Inpainted Video with Frequency Domain Insights</a></p>
+          <p class="pauth"><span class="me">Quanhui Tang</span>, Jingtao Cao</p>
+          <p class="pvenue">arXiv preprint arXiv:2409.13976</p>
+          <div class="pmeta"><a href="https://arxiv.org/abs/2409.13976" target="_blank" rel="noopener">arXiv</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <p class="sec-label">Education</p>
+    <div class="cv">
+      <div class="cv-row">
+        <div class="cv-when">2025 — Present</div>
+        <div class="cv-what"><span class="org">Fudan University</span><span class="sub">Ph.D. in Computer Science</span></div>
+      </div>
+      <div class="cv-row">
+        <div class="cv-when">2021 — 2024</div>
+        <div class="cv-what"><span class="org">University of Electronic Science and Technology of China</span><span class="sub">M.Eng. in Information and Communication Engineering</span></div>
+      </div>
+      <div class="cv-row">
+        <div class="cv-when">2017 — 2021</div>
+        <div class="cv-what"><span class="org">Xidian University</span><span class="sub">B.Eng. in Communication Engineering</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="sec-label">Experience</p>
+    <div class="cv">
+      <div class="cv-row">
+        <div class="cv-when">2024 — 2025</div>
+        <div class="cv-what"><span class="org">State Grid Corporation of China</span><span class="sub">Engineer</span></div>
+      </div>
+      <div class="cv-row">
+        <div class="cv-when">Jun — Oct 2023</div>
+        <div class="cv-what"><span class="org">Tencent · IEG</span><span class="sub">Research Intern</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <footer id="contact">
+    <p class="sec-label">Contact</p>
+    <p class="contact">The best way to reach me is by email at <a href="mailto:qhuitang@163.com">qhuitang@163.com</a>.</p>
+  </footer>
+
+</main>
+
+<div id="tweaks-root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel">
+  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+    "accent": "#3a5269",
+    "headingFont": "Serif",
+    "paper": "Warm",
+    "bio": "Concise"
+  }/*EDITMODE-END*/;
+
+  const BIOS = {
+    "Concise": "My research focuses on <strong>world models</strong> and <strong>controllable video generation</strong> &mdash; learning generative models that capture how visual scenes evolve and can be precisely steered.",
+    "Detailed": "My research focuses on <strong>world models</strong> and <strong>controllable video generation</strong>. I am interested in learning predictive models of visual dynamics that can be controlled at a fine-grained level, so that generation reflects not just what a scene looks like, but how it changes over time.",
+    "Vision": "My research lies at the intersection of <strong>world models</strong> and <strong>controllable video generation</strong>. I aim to build systems that synthesize realistic video while capturing the underlying dynamics of a scene &mdash; making generation controllable, predictable, and a foundation for reasoning about the future.",
+    "Agentic": "My research focuses on <strong>world models</strong> and <strong>controllable video generation</strong> &mdash; teaching models to internalize the dynamics of the visual world and generate it on demand under explicit control, as a step toward agents that can imagine and plan."
+  };
+
+  const PAPER = {
+    Warm:  { paper:"#faf9f5", rule:"#e7e3d9", ink:"#1c1b18", ink3:"#928e84" },
+    Cool:  { paper:"#f6f7f9", rule:"#e3e6ea", ink:"#191b1d", ink3:"#878d94" },
+    White: { paper:"#ffffff", rule:"#ececec", ink:"#161616", ink3:"#8c8c8c" }
+  };
+
+  function App(){
+    const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+    React.useEffect(()=>{
+      const r = document.documentElement.style;
+      r.setProperty('--accent', t.accent);
+      r.setProperty('--display-font', t.headingFont === 'Sans' ? 'var(--sans)' : 'var(--serif)');
+      const p = PAPER[t.paper] || PAPER.Warm;
+      r.setProperty('--paper', p.paper);
+      r.setProperty('--rule', p.rule);
+      r.setProperty('--ink', p.ink);
+      r.setProperty('--ink-3', p.ink3);
+      const bioEl = document.getElementById('bio-text');
+      if (bioEl && BIOS[t.bio]) bioEl.innerHTML = BIOS[t.bio];
+    }, [t]);
+
+    return (
+      <TweaksPanel title="Tweaks">
+        <TweakSection label="Content" />
+        <TweakSelect label="Bio" value={t.bio}
+          options={['Concise','Detailed','Vision','Agentic']}
+          onChange={(v)=>setTweak('bio', v)} />
+        <TweakSection label="Palette" />
+        <TweakColor label="Accent" value={t.accent}
+          options={['#6e3b3b','#3a5269','#3d5a47','#4a4458','#1c1b18']}
+          onChange={(v)=>setTweak('accent', v)} />
+        <TweakRadio label="Paper" value={t.paper}
+          options={['Warm','Cool','White']}
+          onChange={(v)=>setTweak('paper', v)} />
+        <TweakSection label="Type" />
+        <TweakRadio label="Headings" value={t.headingFont}
+          options={['Serif','Sans']}
+          onChange={(v)=>setTweak('headingFont', v)} />
+      </TweaksPanel>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('tweaks-root')).render(<App/>);
+</script>
+</body>
+</html>
